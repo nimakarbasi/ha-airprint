@@ -82,6 +82,18 @@ for i in $(seq 0 $((COUNT - 1))); do
 
 	DRIVER=$(printf '%s' "${FOUND}" | jq -r --arg d "${DEVICE}" '.[] | select(.device == $d) | .driver // ""' | head -1)
 
+	# Manual-IP/socket printers: match driver by discovered address, so queue can
+	# use socket://IP:9100 directly and does not depend on Bonjour resolution.
+	if [ -z "${DRIVER}" ]; then
+		HOST=$(printf '%s' "${DEVICE}" | sed -E 's#^[a-z]+://##; s#[:/].*$##')
+		DRIVER=$(printf '%s' "${FOUND}" | jq -r --arg h "${HOST}" '.[] | select(.address == $h) | .driver // ""' | head -1)
+	fi
+	if [ -z "${DRIVER}" ]; then
+		case "${NAME}" in
+			*TS5150*|*TS5100*) DRIVER="lsb/usr/canon-ivec/Canon-TS5100_series-ivec.ppd" ;;
+		esac
+	fi
+
 	if [ -z "${PRINTER_ICON}" ]; then
 		LABEL="${NAME}"
 	else

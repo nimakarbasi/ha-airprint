@@ -1,9 +1,8 @@
-name: AirPrint
-version: "1.12.1"
-slug: airprint
+name: AirPrint Socket
+version: "1.12.2-socket1"
+slug: airprint_socket
 description: AirPrint bridge for network printers that do not support it
-url: https://github.com/aaronfagan/ha-airprint
-image: ghcr.io/aaronfagan/ha-airprint/airprint
+url: https://github.com/nimakarbasi/ha-airprint
 arch:
   - amd64
   - aarch64
